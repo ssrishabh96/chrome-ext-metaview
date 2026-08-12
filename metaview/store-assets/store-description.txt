@@ -1,0 +1,43 @@
+MetaView — Your All-in-One SEO Meta Inspector
+
+Instantly inspect any webpage's meta tags, Open Graph data, Twitter Cards, structured data, heading hierarchy, and image alt text — all from a beautiful side panel.
+
+🔍 ONE-CLICK SCANNING
+Click Scan or press Alt+Shift+S to analyze any page. Get a comprehensive SEO score (0–100) with actionable checks in seconds.
+
+📱 SOCIAL PREVIEW CARDS
+See exactly how your page looks when shared on Facebook, LinkedIn, and Twitter/X. Visual preview cards show the title, description, and image that social platforms will display.
+
+📊 10-POINT SEO CHECKLIST
+• Title length (30–60 chars optimal)
+• Meta description (120–160 chars optimal)
+• Open Graph completeness (4 essential tags)
+• Twitter Card completeness
+• Single H1 heading rule
+• Image alt text coverage
+• Canonical URL presence
+• Language attribute
+• Structured data detection
+• Viewport meta tag
+
+🏗️ STRUCTURED DATA VIEWER
+Inspect JSON-LD / Schema.org structured data with syntax highlighting and collapsible blocks.
+
+🗂️ HEADING HIERARCHY
+Visual tree of all H1–H6 headings with color-coded levels and issue detection (missing H1, skipped levels, empty headings).
+
+🖼️ IMAGE ALT TEXT AUDIT
+Find images missing alt text at a glance. Thumbnails, dimensions, and coverage percentages.
+
+⚡ TECHNICAL INSIGHTS
+Page performance (TTFB, DOM load), resource counts, link analysis (internal/external/nofollow), word count.
+
+📤 EXPORT REPORTS
+Export as JSON, Markdown, CSV, or a beautiful standalone HTML report.
+
+🔒 100% PRIVATE
+Zero tracking. Zero analytics. Zero external calls. All data stays in your browser.
+
+Keyboard Shortcuts:
+• Ctrl+Shift+M (Cmd+Shift+M on Mac) — Open MetaView
+• Alt+Shift+S (Option+Shift+S on Mac) — Scan page

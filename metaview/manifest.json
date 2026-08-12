@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "MetaView: SEO Meta Inspector",
+  "version": "1.0.0",
+  "description": "Inspect meta tags, Open Graph, Twitter Cards, structured data, heading hierarchy, and image alt text on any page. Beautiful side panel — 100% private, zero tracking.",
+  "permissions": ["storage", "sidePanel", "activeTab", "tabs", "contextMenus", "scripting", "alarms"],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Open MetaView"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open-metaview": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Open MetaView side panel"
+    },
+    "scan-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Option+Shift+S"
+      },
+      "description": "Scan current page meta data"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://ssrishabh96.github.io/chrome-extensions/privacy/metaview.html"
+}

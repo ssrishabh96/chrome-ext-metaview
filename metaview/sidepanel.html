@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaView</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="mv-header">
+    <div class="mv-header-left">
+      <svg class="mv-logo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+        <path d="M8 8h6M8 12h4"/>
+      </svg>
+      <h1 class="mv-title">MetaView</h1>
+      <span class="mv-version">v1.0</span>
+    </div>
+    <div class="mv-header-right">
+      <button id="btnScan" class="mv-btn mv-btn-primary" title="Scan page (Alt+Shift+S)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 11-6.219-8.56"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+        Scan
+      </button>
+      <button id="btnExport" class="mv-btn mv-btn-ghost" title="Export report">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+      <button id="btnSettings" class="mv-btn mv-btn-ghost" title="Settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.32 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Score Banner -->
+  <div id="scoreBanner" class="mv-score-banner mv-hidden">
+    <div class="mv-score-ring-wrap">
+      <svg class="mv-score-ring" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="26" fill="none" stroke="var(--surface-border)" stroke-width="4"/>
+        <circle id="scoreArc" cx="30" cy="30" r="26" fill="none" stroke="var(--color-success)" stroke-width="4" stroke-dasharray="163.4" stroke-dashoffset="163.4" stroke-linecap="round" transform="rotate(-90 30 30)"/>
+      </svg>
+      <span id="scoreValue" class="mv-score-value">0</span>
+    </div>
+    <div class="mv-score-details">
+      <span class="mv-score-label">SEO Score</span>
+      <span id="scoreUrl" class="mv-score-url">—</span>
+    </div>
+    <div class="mv-score-badges" id="scoreBadges"></div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <nav class="mv-tabs" role="tablist">
+    <button class="mv-tab active" data-tab="overview" role="tab" aria-selected="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </button>
+    <button class="mv-tab" data-tab="opengraph" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Social
+    </button>
+    <button class="mv-tab" data-tab="headings" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h8M4 18V6M12 18V6M20 18v-4a2 2 0 00-2-2h-2"/></svg>
+      Headings
+    </button>
+    <button class="mv-tab" data-tab="images" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Images
+    </button>
+    <button class="mv-tab" data-tab="technical" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Tech
+    </button>
+    <button class="mv-tab" data-tab="structured" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Schema
+    </button>
+    <button class="mv-tab" data-tab="history" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      History
+    </button>
+  </nav>
+
+  <!-- Content Panels -->
+  <main class="mv-content">
+    <!-- Empty State -->
+    <div id="emptyState" class="mv-empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+        <path d="M8 8h6M8 12h4"/>
+      </svg>
+      <h3>Ready to Inspect</h3>
+      <p>Click <strong>Scan</strong> or press <kbd>Alt+Shift+S</kbd> to analyze the current page's meta tags, Open Graph data, and SEO health.</p>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="mv-loading mv-hidden">
+      <div class="mv-spinner"></div>
+      <p>Scanning page...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="mv-error-state mv-hidden">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <h3>Cannot Scan Page</h3>
+      <p id="errorMessage">This page cannot be accessed. Try a regular webpage.</p>
+    </div>
+
+    <!-- Overview Panel -->
+    <div id="panelOverview" class="mv-panel mv-hidden" data-panel="overview">
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          Page Title
+        </h2>
+        <div id="titleCard" class="mv-meta-card"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+          Meta Description
+        </h2>
+        <div id="descriptionCard" class="mv-meta-card"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          Canonical & URLs
+        </h2>
+        <div id="urlCard" class="mv-meta-card"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Quick Stats
+        </h2>
+        <div id="quickStats" class="mv-stat-grid"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          All Meta Tags
+          <span id="metaCount" class="mv-badge">0</span>
+        </h2>
+        <div id="metaTagList" class="mv-meta-list"></div>
+      </section>
+    </div>
+
+    <!-- Open Graph / Social Panel -->
+    <div id="panelOpengraph" class="mv-panel mv-hidden" data-panel="opengraph">
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Facebook / Open Graph Preview
+        </h2>
+        <div id="ogPreview" class="mv-social-preview mv-og-preview"></div>
+        <div id="ogTags" class="mv-tag-list"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          Twitter / X Card Preview
+        </h2>
+        <div id="twitterPreview" class="mv-social-preview mv-twitter-preview"></div>
+        <div id="twitterTags" class="mv-tag-list"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Social Checklist
+        </h2>
+        <div id="socialChecklist" class="mv-checklist"></div>
+      </section>
+    </div>
+
+    <!-- Headings Panel -->
+    <div id="panelHeadings" class="mv-panel mv-hidden" data-panel="headings">
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h8M4 18V6M12 18V6"/></svg>
+          Heading Hierarchy
+        </h2>
+        <div id="headingSummary" class="mv-heading-summary"></div>
+        <div id="headingTree" class="mv-heading-tree"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Heading Issues
+        </h2>
+        <div id="headingIssues" class="mv-issues-list"></div>
+      </section>
+    </div>
+
+    <!-- Images Panel -->
+    <div id="panelImages" class="mv-panel mv-hidden" data-panel="images">
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Image Alt Text Audit
+        </h2>
+        <div id="imageSummary" class="mv-image-summary"></div>
+        <div id="imageGrid" class="mv-image-grid"></div>
+      </section>
+    </div>
+
+    <!-- Technical Panel -->
+    <div id="panelTechnical" class="mv-panel mv-hidden" data-panel="technical">
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Technical Details
+        </h2>
+        <div id="techDetails" class="mv-tech-grid"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Performance
+        </h2>
+        <div id="perfDetails" class="mv-tech-grid"></div>
+      </section>
+
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          Link Analysis
+        </h2>
+        <div id="linkDetails" class="mv-tech-grid"></div>
+      </section>
+    </div>
+
+    <!-- Structured Data Panel -->
+    <div id="panelStructured" class="mv-panel mv-hidden" data-panel="structured">
+      <section class="mv-section">
+        <h2 class="mv-section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          JSON-LD / Structured Data
+          <span id="schemaCount" class="mv-badge">0</span>
+        </h2>
+        <div id="schemaContent" class="mv-schema-list"></div>
+      </section>
+    </div>
+
+    <!-- History Panel -->
+    <div id="panelHistory" class="mv-panel mv-hidden" data-panel="history">
+      <section class="mv-section">
+        <div class="mv-section-header">
+          <h2 class="mv-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Scan History
+          </h2>
+          <button id="btnClearHistory" class="mv-btn mv-btn-danger-ghost mv-btn-sm">Clear All</button>
+        </div>
+        <div id="historyList" class="mv-history-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="mv-modal mv-hidden" role="dialog" aria-label="Settings">
+    <div class="mv-modal-content">
+      <div class="mv-modal-header">
+        <h2>Settings</h2>
+        <button id="btnCloseSettings" class="mv-btn mv-btn-ghost mv-btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div class="mv-modal-body">
+        <div class="mv-setting">
+          <label class="mv-setting-label">Auto-scan on page load</label>
+          <label class="mv-toggle">
+            <input type="checkbox" id="settingAutoScan">
+            <span class="mv-toggle-slider"></span>
+          </label>
+        </div>
+        <div class="mv-setting">
+          <label class="mv-setting-label">Save scan history</label>
+          <label class="mv-toggle">
+            <input type="checkbox" id="settingSaveHistory" checked>
+            <span class="mv-toggle-slider"></span>
+          </label>
+        </div>
+        <div class="mv-setting">
+          <label class="mv-setting-label">Dark mode</label>
+          <label class="mv-toggle">
+            <input type="checkbox" id="settingDarkMode">
+            <span class="mv-toggle-slider"></span>
+          </label>
+        </div>
+        <div class="mv-setting">
+          <label class="mv-setting-label">Export format</label>
+          <select id="settingExportFormat" class="mv-select">
+            <option value="json">JSON</option>
+            <option value="markdown">Markdown</option>
+            <option value="csv">CSV</option>
+            <option value="html">HTML Report</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
